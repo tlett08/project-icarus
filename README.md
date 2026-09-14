@@ -4,6 +4,8 @@ Project Icarus is an end-to-end machine learning and data visualization project 
 
 The project also includes an interactive Streamlit web application that allows users to explore predicted auroral conditions, customize simulated space-weather conditions, and examine historical model performance. **You can view the application here: https://project-icarus.streamlit.app/**
 
+You can read our full written report explaining our methodology and results here: https://drive.google.com/file/d/1wzajft2meUk9GzY2gEzHI_q3Scr3LvG_/view?usp=drive_link
+
 ## Running Locally
 If you wish to run our Streamlit app locally, follow these steps:
 ### Prerequisites
