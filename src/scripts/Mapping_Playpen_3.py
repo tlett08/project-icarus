@@ -181,7 +181,16 @@ def predicted_kp_ovalest_streamlit(forecast_kp=2, solar_lon=0.0, mag_pole_lat=80
     ax.add_feature(cfeature.COASTLINE, edgecolor=coast_color, linewidth=1.1)
     ax.add_feature(cfeature.BORDERS, linestyle=":", edgecolor=border_color)
     
-    ax.set_extent([-180, 180, 30, 90], crs=ccrs.PlateCarree())
+    # Calculate the projected radius at 30 degrees north
+    x, y = ax.projection.transform_point(
+        -90, 30, ccrs.PlateCarree()
+    )
+
+    radius = np.hypot(x, y)
+
+    # Set the map boundaries in projected coordinates
+    ax.set_xlim(-radius, radius)
+    ax.set_ylim(-radius, radius)
     
     contour = ax.contourf(
         lon2d, lat2d, probability_grid, 
@@ -202,6 +211,7 @@ def predicted_kp_ovalest_streamlit(forecast_kp=2, solar_lon=0.0, mag_pole_lat=80
     #Styling
     gl.xlabel_style = {"color": label_color, "size": 10, "weight": "bold"}
     gl.ylabel_style = {"color": label_color, "size": 10, "weight": "bold"}
+
 #NEW CODE, commenting out other title
     title_text = f"Auroral Oval Forecast (Kp = {forecast_kp})\n{location_name}: {location_prob_pct:.1f}% Probability"
 
@@ -219,7 +229,11 @@ def predicted_kp_ovalest_streamlit(forecast_kp=2, solar_lon=0.0, mag_pole_lat=80
     )
 
     # Change plt.show() to return fig
-    fig.canvas.draw()
+    # fig.canvas.draw()
+    # return fig
+
+    # fig.canvas.draw()
+
     return fig
 
 

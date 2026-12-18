@@ -206,7 +206,7 @@ with col1:
             location_name=selected_location_name
         )
 
-    fig_predicted.canvas.draw()
+    # fig_predicted.canvas.draw()
 
     st.pyplot(
         fig_predicted,
@@ -248,7 +248,7 @@ def adjustable_oval():
                 color_scheme = COLOR_THEMES[selected_oval_color]
             )
 
-        fig_adjusted.canvas.draw()
+        # fig_adjusted.canvas.draw()
         st.pyplot(
             fig_adjusted,
             use_container_width=False
